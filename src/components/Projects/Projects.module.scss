@@ -1,0 +1,84 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include card;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $accent, $accent-2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    border-color: rgba($accent, 0.5);
+    transform: translateY(-2px);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.tag {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.body {
+  color: $text-muted;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  flex: 1;
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.chip {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  color: $text-muted;
+  background: $bg-elevated;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 4px 9px;
+}

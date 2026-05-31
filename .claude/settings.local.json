@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npm view *)",
+      "Bash(npm run *)",
+      "Bash(echo \"EXIT: $?\")",
+      "PowerShell($paths = @\\(\"c:\\\\dz\"\\); foreach \\($p in $paths\\) { Write-Output \"=== $p ===\"; if \\(Test-Path $p\\) { Get-ChildItem -Recurse -Force -File $p -ErrorAction SilentlyContinue | Select-Object -First 50 FullName } else { Write-Output \"NOT FOUND\" } })",
+      "PowerShell($c = Get-Content \"c:\\\\dz\\\\src\\\\lib\\\\rateLimit.ts\" -Raw; Write-Output \"LENGTH: $\\($c.Length\\)\"; Write-Output \"FIRST120: $\\($c.Substring\\(0,[Math]::Min\\(120,$c.Length\\)\\)\\)\"; Write-Output \"HAS checkRateLimit: $\\($c -match 'checkRateLimit'\\)\"; Write-Output \"HAS export function rateLimit: $\\($c -match 'export function rateLimit'\\)\")",
+      "PowerShell($OutputEncoding=[System.Text.Encoding]::UTF8; [Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Content \"c:\\\\dz\\\\src\\\\lib\\\\rateLimit.ts\" -Raw)",
+      "PowerShell([Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Write-Output \"===== email.ts =====\"; Get-Content \"c:\\\\dz\\\\src\\\\lib\\\\email.ts\" -Raw; Write-Output \"`n===== validation.ts =====\"; Get-Content \"c:\\\\dz\\\\src\\\\lib\\\\validation.ts\" -Raw)",
+      "PowerShell([Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $c = Get-Content \"c:\\\\dz\\\\src\\\\lib\\\\validation.ts\" -Raw; Write-Output \"LEN:$\\($c.Length\\)\"; Write-Output \"HAS validateContact:$\\($c -match 'validateContact'\\)\"; Write-Output \"HAS export function validate:$\\($c -match 'export function validate'\\)\"; Write-Output \"----\"; $c)",
+      "PowerShell([Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Content \"c:\\\\dz\\\\src\\\\styles\\\\_mixins.scss\" -Raw)",
+      "PowerShell([Console]::OutputEncoding=[System.Text.Encoding]::UTF8; Get-Content \"c:\\\\dz\\\\package.json\" -Raw)",
+      "PowerShell([Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $r=Get-Content \"c:\\\\dz\\\\README.md\" -Raw; Write-Output \"LEN:$\\($r.Length\\)\"; Write-Output \"HAS Prodamus:$\\($r -match 'Prodamus'\\); HAS AI Clone:$\\($r -match 'AI Clone|AIClone'\\); HAS framer:$\\($r -match 'framer'\\)\")",
+      "PowerShell([Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $c=Get-Content \"c:\\\\dz\\\\src\\\\lib\\\\validation.ts\" -Raw; $tail=$c.Substring\\([Math]::Max\\(0,$c.Length-40\\)\\); Write-Output \"TAIL_HEX:\"; [System.Text.Encoding]::UTF8.GetBytes\\($tail\\) | ForEach-Object { \"{0:X2}\" -f $_ } | Join-String -Separator ' '; Write-Output \"`nTAIL_TEXT:[$tail]\")",
+      "PowerShell(Set-Location \"c:\\\\dz\"; cmd /c \"npm install --no-audit --no-fund > install2.log 2>&1\"; Write-Output \"install exit=$LASTEXITCODE\")",
+      "PowerShell(Set-Location \"c:\\\\dz\"; cmd /c \"npm run build > build.log 2>&1\"; Write-Output \"build exit=$LASTEXITCODE\")",
+      "PowerShell(Set-Location \"c:\\\\dz\"; cmd /c \"npm run build > build.log 2>&1\"; Write-Output \"exit=$LASTEXITCODE\")",
+      "PowerShell(Set-Location \"c:\\\\dz\"; cmd /c \"npm install > install.log 2>&1\"; Write-Output \"install exit=$LASTEXITCODE\")",
+      "PowerShell(Get-ChildItem -Path c:\\\\dz -Force | Select-Object Mode, Name; Write-Output \"--- recurse top level dirs ---\"; Get-ChildItem -Path c:\\\\dz -Directory -Recurse -Depth 2 -Force | Where-Object { $_.FullName -notmatch 'node_modules|\\\\.git' } | Select-Object -ExpandProperty FullName)",
+      "Bash(curl -s -X POST https://api.deepseek.com/v1/chat/completions -H \"Authorization: Bearer sk-8a2d452df20b442b8a63733a95600e46\" -H \"Content-Type: application/json\" -d \"{\\\\\"model\\\\\":\\\\\"deepseek-chat\\\\\",\\\\\"messages\\\\\":[{\\\\\"role\\\\\":\\\\\"user\\\\\",\\\\\"content\\\\\":\\\\\"hi\\\\\"}],\\\\\"max_tokens\\\\\":10}\")",
+      "Bash(curl -s -X POST https://api.resend.com/emails -H \"Authorization: Bearer re_6SRkWbmC_NaNHC55yrQp1Q8NMMozq5JtU\" -H \"Content-Type: application/json\" -d \"{\\\\\"from\\\\\":\\\\\"onboarding@resend.dev\\\\\",\\\\\"to\\\\\":\\\\\"fotbolfree1123@gmail.com\\\\\",\\\\\"subject\\\\\":\\\\\"test\\\\\",\\\\\"html\\\\\":\\\\\"<p>test</p>\\\\\"}\")",
+      "Bash(curl -s -X POST https://api.resend.com/emails -H \"Authorization: Bearer re_6SRkWbmC_NaNHC55yrQp1Q8NMMozq5JtU\" -H \"Content-Type: application/json\" -d \"{\\\\\"from\\\\\":\\\\\"onboarding@resend.dev\\\\\",\\\\\"to\\\\\":\\\\\"dami.fx1111@gmail.com\\\\\",\\\\\"subject\\\\\":\\\\\"test\\\\\",\\\\\"html\\\\\":\\\\\"<p>test</p>\\\\\"}\")",
+      "Bash(npm ls *)",
+      "Bash(curl -s \"https://generativelanguage.googleapis.com/v1beta/models?key=AIzaSyAPSeMtH1srS6XJkprgB8p70U5ZRPJnsi4\")",
+      "Bash(curl -s -X POST \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent?key=AIzaSyAPSeMtH1srS6XJkprgB8p70U5ZRPJnsi4\" -H \"Content-Type: application/json\" -d \"{\\\\\"contents\\\\\":[{\\\\\"role\\\\\":\\\\\"user\\\\\",\\\\\"parts\\\\\":[{\\\\\"text\\\\\":\\\\\"скажи привет\\\\\"}]}]}\")",
+      "Bash(curl -s -X POST \"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaSyAPSeMtH1srS6XJkprgB8p70U5ZRPJnsi4\" -H \"Content-Type: application/json\" -d \"{\\\\\"contents\\\\\":[{\\\\\"role\\\\\":\\\\\"user\\\\\",\\\\\"parts\\\\\":[{\\\\\"text\\\\\":\\\\\"скажи привет одним словом\\\\\"}]}]}\")",
+      "Bash(npx tsc *)",
+      "Bash(curl -s -X POST https://api.resend.com/emails -H \"Authorization: Bearer re_6SRkWbmC_NaNHC55yrQp1Q8NMMozq5JtU\" -H \"Content-Type: application/json\" -d '{\"from\":\"onboarding@resend.dev\",\"to\":\"fotbolfree1123@gmail.com\",\"subject\":\"test\",\"html\":\"<p>test</p>\"}')"
+    ]
+  }
+}

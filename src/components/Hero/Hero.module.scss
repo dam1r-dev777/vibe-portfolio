@@ -1,0 +1,164 @@
+@use "sass:color";
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  padding: 120px 0 80px;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        600px 300px at 20% 0%,
+        rgba($accent, 0.12),
+        transparent 70%
+      ),
+      radial-gradient(500px 300px at 90% 10%, rgba($accent-2, 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  @include below($bp-md) {
+    padding: 88px 0 56px;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  color: $text-muted;
+  border: 1px solid $border;
+  border-radius: 999px;
+  padding: 6px 12px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $success;
+  box-shadow: 0 0 0 0 rgba($success, 0.6);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba($success, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba($success, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba($success, 0);
+  }
+}
+
+.title {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.role {
+  font-family: $font-mono;
+  color: $accent;
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+
+.intro {
+  color: $text-muted;
+  font-size: 1.1rem;
+  max-width: 56ch;
+  margin-top: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.primary {
+  background: $accent;
+  color: #06281d;
+
+  &:hover {
+    background: color.adjust($accent, $lightness: 6%);
+  }
+}
+
+.secondary {
+  border: 1px solid $border;
+  color: $text;
+
+  &:hover {
+    border-color: $accent;
+  }
+}
+
+.stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  color: $text-muted;
+  font-size: 0.85rem;
+}
+
+.stack {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.chip {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $text-muted;
+  background: $bg-elevated;
+  border: 1px solid $border;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
